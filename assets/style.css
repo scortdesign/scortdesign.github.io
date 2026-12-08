@@ -61,29 +61,42 @@ main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .missing{background:var(--line);color:var(--soft);font-size:var(--f-sm);padding:48px 16px;text-align:center}
 
 /* video facade */
-.vimeo{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:16/9;width:100%;background:#000}
+.vimeo{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:var(--ratio,16/9);width:100%;background:#000}
 .vimeo img{width:100%;height:100%;object-fit:cover}
 .vimeo .play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.55);transition:background .2s}
 .vimeo .play::after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
 .vimeo:hover .play,.vimeo:focus-visible .play{background:var(--accent)}
-.b-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.b-video iframe{display:block;width:100%;aspect-ratio:var(--ratio,16/9);border:0}
 
-/* swipe strip (replaces slideshows) */
-.strip{list-style:none;margin:0;padding:0;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain}
+/* carousels: desktop = arrows over the image edges; phone = control bar below. Counter on both. No autoplay. */
+.strip-wrap{position:relative}
+.strip{list-style:none;margin:0;padding:0;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
 .strip li{flex:0 0 auto;max-width:90%;scroll-snap-align:start}
 .strip img,.strip video{width:auto;max-width:100%;height:auto;max-height:min(78vh,760px)}
-.strip-nav{display:flex;justify-content:flex-end;gap:8px;padding-top:10px}
-.strip-nav button{font:inherit;width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;cursor:pointer;color:var(--ink)}
-.strip-nav button:hover{border-color:var(--ink)}
+.b-strip button{font:inherit;font-size:1.125rem;width:44px;height:44px;border-radius:50%;cursor:pointer;color:var(--ink);display:grid;place-items:center;padding:0}
+.strip-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:opacity .2s}
+.strip-arrow.prev{left:12px}.strip-arrow.next{right:12px}
+.strip-arrow:hover{background:#fff}
+.b-strip [data-end]{opacity:0;pointer-events:none}
+.strip-bar{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+.strip-count{font-size:var(--f-sm);font-weight:550;color:var(--soft);font-variant-numeric:tabular-nums}
+.b-strip .strip-bar-btns{display:none;gap:8px;align-items:center}
+.strip-bar-btns button{background:none;border:1px solid var(--line)}
+@media (max-width:700px),(hover:none){
+  .b-strip .strip-arrow{display:none}
+  .b-strip .strip-bar-btns{display:flex}
+  .strip li{max-width:85%}
+}
 
 /* next project */
-.next{max-width:var(--max);margin:clamp(48px,8vw,112px) auto 0;padding:0 var(--pad)}
-.next a{display:flex;align-items:center;gap:20px;text-decoration:none;border-top:1px solid var(--line);padding-top:24px}
-.next img{width:clamp(88px,12vw,160px);aspect-ratio:1;object-fit:cover}
-.next span{display:grid}
+.next-project{max-width:var(--max);margin:clamp(48px,8vw,112px) auto 0;padding:0 var(--pad)}
+.next-project a{display:flex;align-items:center;gap:20px;text-decoration:none;border-top:1px solid var(--line);padding-top:24px}
+.next-project img{width:clamp(88px,12vw,160px);aspect-ratio:1;object-fit:cover}
+.next-project span{display:grid}
 .next-label{font-size:var(--f-sm);color:var(--soft)}
 .next-title{font-size:var(--f-xl);font-weight:650;line-height:1.1;letter-spacing:-.015em}
-.next a:hover .next-title{color:var(--accent)}
+.next-project a:hover .next-title{color:var(--accent)}
 
 /* about */
 .about-head{display:grid;grid-template-columns:160px minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:clamp(24px,5vw,64px) 0;border-top:1px solid var(--line)}
