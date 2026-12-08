@@ -45,6 +45,30 @@
     update();
   });
 
+  // Cycles: crossfade every 3s, only while on screen; pause button; still for "reduce motion"
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.b-cycle').forEach(fig => {
+    const box = fig.querySelector('.cycle');
+    const frames = [...box.children];
+    const btn = fig.querySelector('.cycle-toggle');
+    if (frames.length < 2) { btn.remove(); return; }
+    let i = 0, timer = null, visible = false, paused = calm;
+    box.classList.add('ready'); frames[0].classList.add('on');
+    const step = () => { frames[i].classList.remove('on'); i = (i + 1) % frames.length; frames[i].classList.add('on'); };
+    const sync = () => {
+      clearInterval(timer); timer = null;
+      if (visible && !paused) timer = setInterval(step, 3000);
+      btn.setAttribute('aria-pressed', paused);
+      btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    };
+    btn.addEventListener('click', () => { paused = !paused; sync(); });
+    // load later frames once the first is in view, so the swap never shows a blank
+    const warm = () => frames.forEach(f => f.querySelectorAll('img[loading=lazy]').forEach(im => im.loading = 'eager'));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(en => { visible = en.isIntersecting; if (visible) warm(); sync(); }), { rootMargin: '200px' }).observe(fig);
+    } else { visible = true; warm(); sync(); }
+  });
+
   // Looping clips (converted GIFs): respect "reduce motion", only play when on screen
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const loops = document.querySelectorAll('video.loop');
