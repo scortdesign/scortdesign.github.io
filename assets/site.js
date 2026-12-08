@@ -45,14 +45,13 @@
     update();
   });
 
-  // Cycles: crossfade every 3s, only while on screen; pause button; still for "reduce motion"
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Cycles: crossfade every 3s, only while on screen, with a pause button
   document.querySelectorAll('.b-cycle').forEach(fig => {
     const box = fig.querySelector('.cycle');
     const frames = [...box.children];
     const btn = fig.querySelector('.cycle-toggle');
     if (frames.length < 2) { btn.remove(); return; }
-    let i = 0, timer = null, visible = false, paused = calm;
+    let i = 0, timer = null, visible = false, paused = false; // crossfades are the reduced-motion-safe alternative, so they run for everyone
     box.classList.add('ready'); frames[0].classList.add('on');
     const step = () => { frames[i].classList.remove('on'); i = (i + 1) % frames.length; frames[i].classList.add('on'); };
     const sync = () => {
